@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1d3a'/%3E%3Cpath d='M8 22V10h3l5 8 5-8h3v12h-3v-7l-5 8-5-8v7z' fill='%238fe6f4'/%3E%3C/svg%3E">
+<title>上新工坊 · 一张白底图，出齐一款新品素材</title>
+<meta name="description" content="给中小电商商家的上新工具：上传一张商品白底图，一次生成标题、详情页、种草笔记、短视频脚本、6 张场景图和 1 张海报，并自动做广告法合规质检。">
+<meta property="og:title" content="上新工坊 · 一张白底图，出齐一款新品素材">
+<meta property="og:description" content="上传一张白底图，生成整套上新素材：文案、场景图、海报，附合规质检。">
+<style>
+  :root{
+    --paper:#f7f4ea; --card:#fffdf7; --ink:#12263f;
+    --accent:#0f5f7a; --accent2:#e2f1f5; --lime:#c9cc9a;
+    --line:rgba(18,38,63,.14); --line2:rgba(18,38,63,.3);
+    --muted:#5d738c; --dim:#8698ab;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --serif:"Songti SC","Songti TC",STSong,"Noto Serif SC",serif;
+    --mono:"SFMono-Regular",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.75;
+    background-image:linear-gradient(rgba(18,38,63,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(18,38,63,.04) 1px,transparent 1px);
+    background-size:80px 80px}
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(1000px 480px at 74% -10%,rgba(15,95,122,.1),transparent 62%),
+               radial-gradient(700px 320px at 0% 100%,rgba(201,204,154,.2),transparent 60%)}
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px}
+  a{color:inherit}
+  nav{position:sticky;top:0;z-index:30;background:rgba(247,244,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:26px;height:62px}
+  .logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .logo b{font-family:var(--serif);font-size:20px;letter-spacing:.08em;font-weight:600;color:var(--ink)}
+  .logo i{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--accent)}
+  nav .links{display:flex;gap:22px;margin-left:auto}
+  nav .links a{font-size:13px;color:var(--muted);text-decoration:none;padding-bottom:3px;border-bottom:1px solid transparent}
+  nav .links a:hover{color:var(--accent);border-color:var(--line2)}
+  nav .cta{text-decoration:none;border:1px solid var(--accent);color:var(--accent);padding:8px 16px;font-size:13px;letter-spacing:.04em;white-space:nowrap;background:rgba(255,255,255,.5)}
+  nav .cta:hover{background:var(--accent);color:#fdfcf6}
+
+  header.hero{padding:86px 0 74px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+  .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:var(--accent);text-transform:uppercase;margin-bottom:22px}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(31px,4.1vw,54px);line-height:1.3;margin:0 0 22px;letter-spacing:.01em;color:var(--ink)}
+  h1 em{font-style:normal;color:var(--accent);border-bottom:2px solid var(--lime);padding-bottom:2px;white-space:nowrap}
+  .lede{font-size:16px;color:var(--muted);max-width:33em;margin:0 0 30px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-block;text-decoration:none;padding:13px 24px;font-size:14px;letter-spacing:.03em;border:1px solid var(--line2)}
+  .btn.primary{background:var(--accent);color:#fdfcf6;border-color:var(--accent);font-weight:600}
+  .btn.primary:hover{background:var(--ink);border-color:var(--ink)}
+  .btn.ghost{color:var(--ink);background:rgba(255,255,255,.5)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:#fff}
+  .hint{margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.05em}
+
+  .sheet{border:1px solid var(--line2);background:var(--card);padding:0;box-shadow:0 1px 0 rgba(18,38,63,.03)}
+  .sheet .head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);
+    font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;background:var(--accent2)}
+  .sheet ul{list-style:none;margin:0;padding:6px 0}
+  .sheet li{display:flex;align-items:baseline;gap:12px;padding:9px 16px;border-bottom:1px solid var(--line)}
+  .sheet li:last-child{border-bottom:none}
+  .sheet .q{flex:1;font-size:13.5px;color:var(--ink)}
+  .sheet .n{font-family:var(--mono);font-size:12px;color:var(--accent);min-width:42px;text-align:right}
+  .sheet .foot{padding:12px 16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--dim);line-height:1.7;background:rgba(226,241,245,.35)}
+
+  section{padding:72px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:34px;flex-wrap:wrap}
+  .sec-no{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.2em}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(24px,2.6vw,34px);margin:0;letter-spacing:.01em;color:var(--ink)}
+  .sec-desc{color:var(--muted);font-size:14.5px;max-width:44em;margin:0}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+  .step{padding:26px 26px 28px;border-right:1px solid var(--line)}
+  .step:first-child{padding-left:0}
+  .step:last-child{border-right:none;padding-right:0}
+  .step .k{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.2em;margin-bottom:12px}
+  .step h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:0 0 8px;color:var(--ink)}
+  .step p{margin:0;color:var(--muted);font-size:13.5px}
+
+  .grid8{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .cell{background:var(--card);padding:22px 20px;min-height:132px}
+  .cell .tag{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--dim);margin-bottom:10px}
+  .cell b{display:block;font-family:var(--serif);font-size:16.5px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+  .cell span{font-size:12.5px;color:var(--muted);line-height:1.7;display:block}
+
+  .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+  .rule{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .rule .dot{width:7px;height:7px;flex:0 0 7px;margin-top:9px;background:var(--accent);border-radius:50%}
+  .rule b{font-size:14px;font-weight:600;display:block;margin-bottom:3px;color:var(--ink)}
+  .rule i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.06em}
+  .rule p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+
+  .note{border:1px solid var(--line2);background:rgba(201,204,154,.18);padding:26px 28px}
+  .note b{font-family:var(--serif);font-size:17px;display:block;margin-bottom:10px;color:var(--ink)}
+  .note ul{margin:0;padding-left:20px;color:var(--muted);font-size:13.5px;line-height:2}
+
+  details{border-bottom:1px solid var(--line);padding:18px 0}
+  summary{cursor:pointer;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:16px;color:var(--ink)}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"＋";font-family:var(--mono);color:var(--accent)}
+  details[open] summary:after{content:"－"}
+  details p{margin:12px 0 0;color:var(--muted);font-size:13.5px}
+
+  .final{padding:84px 0;text-align:center;border-bottom:none}
+  .final h2{margin-bottom:14px}
+  .final p{color:var(--muted);max-width:40em;margin:0 auto 30px;font-size:14.5px}
+  footer{padding:26px 0 46px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--dim);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line)}
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .grid8{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:1fr}
+    .step{border-right:none;border-bottom:1px solid var(--line);padding:22px 0}
+    .step:last-child{border-bottom:none}
+    .rules{grid-template-columns:1fr}
+    nav .links{display:none}
+    nav .wrap{gap:12px}
+    nav .cta{margin-left:auto}
+    header.hero{padding:56px 0 52px}
+    section{padding:54px 0}
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="./"><b>上新工坊</b><i>STUDIO / 01</i></a>
+    <div class="links">
+      <a href="#how">怎么用</a>
+      <a href="#what">出什么</a>
+      <a href="#compliance">合规</a>
+      <a href="#limits">边界</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="cta" href="./studio.html">打开工作台 →</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">淘宝 · 抖音 · 小红书 / 中小商家</div>
+      <h1>一张白底图，<br>出齐一款新品的<em>整套素材</em>。</h1>
+      <p class="lede">标题、详情页、两篇种草笔记、一条短视频脚本、六张场景图、一张海报，一次生成，再按广告法逐条自检。拍照、等稿、来回改的几天，压成几分钟。</p>
+      <div class="btns">
+        <a class="btn primary" href="./studio.html">进工作台试一个</a>
+        <a class="btn ghost" href="#how">先看它怎么走</a>
+      </div>
+      <div class="hint">无需注册 · 商品图只在你的浏览器里处理 · 演示版出图在本地合成</div>
+    </div>
+    <aside class="sheet">
+      <div class="head"><span>一套素材清单</span><span>ISSUE 01</span></div>
+      <ul>
+        <li><span class="q">商品标题（60 字符内）</span><span class="n">05</span></li>
+        <li><span class="q">详情页文案</span><span class="n">01</span></li>
+        <li><span class="q">小红书种草笔记</span><span class="n">02</span></li>
+        <li><span class="q">短视频脚本（6 段）</span><span class="n">01</span></li>
+        <li><span class="q">场景图（棚拍 / 木桌 / 大理石 / 户外 / 居家 / 节日）</span><span class="n">06</span></li>
+        <li><span class="q">促销海报 750×1000</span><span class="n">01</span></li>
+      </ul>
+      <div class="foot">另有 8 项合规检查、逐条人工审核、一次性打包导出。</div>
+    </aside>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">01 / 流程</span>
+      <h2>三步，走完一整套</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="k">STEP 01</div>
+        <h3>上传一张白底图</h3>
+        <p>商品放在纯白背景上，不贴边。浏览器本地抠图，去底、补边、羽化，商品像素不动。也可以先用自带的示例商品试。</p>
+      </div>
+      <div class="step">
+        <div class="k">STEP 02</div>
+        <h3>填六格信息</h3>
+        <p>名称、品牌、标价、类目、三到五个卖点，再选文案风格和要发的平台。卖点里出现“顶级”“最低价”这类词，当场标红。</p>
+      </div>
+      <div class="step">
+        <div class="k">STEP 03</div>
+        <h3>生成、审核、导出</h3>
+        <p>一键出全部素材。每条文案、每张图都可以标“直接可用 / 改后可用 / 不可用”，最后打包成一个 HTML 文件带走。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">02 / 产出</span>
+      <h2>一套素材里有什么</h2>
+      <p class="sec-desc">平台要的东西，按上架的先后顺序摆好，不用在五六个工具之间来回倒。</p>
+    </div>
+    <div class="grid8">
+      <div class="cell"><div class="tag">TEXT 01</div><b>五个标题</b><span>按平台字符规则校验，汉字算两个，超长直接提示。</span></div>
+      <div class="cell"><div class="tag">TEXT 02</div><b>详情页文案</b><span>从卖点到场景，按顺序铺开，直接往详情页里贴。</span></div>
+      <div class="cell"><div class="tag">TEXT 03</div><b>两篇种草笔记</b><span>标题、正文、话题标签齐全，语气跟着你选的风格走。</span></div>
+      <div class="cell"><div class="tag">TEXT 04</div><b>短视频脚本</b><span>六段分镜，标好时间、画面和口播，照着拍就行。</span></div>
+      <div class="cell"><div class="tag">IMAGE 01</div><b>六张场景图</b><span>棚拍、木桌、大理石、户外、居家、节日，六个背景一套出。</span></div>
+      <div class="cell"><div class="tag">IMAGE 02</div><b>一张促销海报</b><span>750×1000，品牌、卖点、标价、行动按钮都在版心里。</span></div>
+      <div class="cell"><div class="tag">CHECK 01</div><b>合规质检</b><span>八项规则逐条过，问题能一键替换，文案改了自动重算。</span></div>
+      <div class="cell"><div class="tag">PACK 01</div><b>素材包</b><span>一个 HTML 文件，文案和图片都在里面，发给同事就能看。</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="compliance">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">03 / 合规</span>
+      <h2>先替你挡一遍下架风险</h2>
+      <p class="sec-desc">规则引擎判断，不靠模型猜，每条都能说清违反了哪一条，改哪儿。</p>
+    </div>
+    <div class="rules">
+      <div class="rule"><span class="dot"></span><div><b>广告法绝对化用语</b><i>《广告法》第九条</i><p>“顶级”“第一”“最低价”这类词逐条检出，给出替换建议。</p></div></div>
+      <div class="rule"><span class="dot"></span><div><b>美妆与医疗宣称</b><i>《化妆品监督管理条例》</i><p>美白、祛斑、抗炎等功效表述，没有依据的标出来。</p></div></div>
+      <div class="rule"><span class="dot"></span><div><b>标题长度</b><i>平台商品标题规则</i><p>按 60 字符校验，汉字算 2，超了给压缩版。</p></div></div>
+      <div class="rule"><span class="dot"></span><div><b>标价一致</b><i>促销信息一致性</i><p>海报上的价和表单里的价必须一样，改了一边会提示重出图。</p></div></div>
+      <div class="rule"><span class="dot"></span><div><b>卖点覆盖</b><i>素材完整性</i><p>填了五个卖点，正文里必须都能找到对应的说法。</p></div></div>
+      <div class="rule"><span class="dot"></span><div><b>商品一致性</b><i>图文相符</i><p>场景图和海报用的必须是同一张商品原图，杜绝拼错货。</p></div></div>
+      <div class="rule"><span class="dot"></span><div><b>AI 生成标识</b><i>《人工智能生成合成内容标识办法》</i><p>每张图带角标，PNG 里写入生成元数据。</p></div></div>
+      <div class="rule"><span class="dot"></span><div><b>商业合作标注</b><i>《互联网广告管理办法》</i><p>发在小红书、抖音的笔记，提醒补“广告”“合作”字样。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">04 / 边界</span>
+      <h2>它不做什么，先说清楚</h2>
+    </div>
+    <div class="note">
+      <b>演示版的三个实话</b>
+      <ul>
+        <li>场景图和海报由浏览器本地合成：抠图、换背景、贴回商品、加阴影。商品像素保持原样，不是模型画出来的新场景。</li>
+        <li>文案默认走本地模板；接上自己的模型接口才会换成大模型生成，页面顶部会标明当前模式。</li>
+        <li>合规是规则引擎，能挡住明确的违规词和格式问题，但代替不了平台审核和人工判断。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">05 / 常见问题</span>
+      <h2>用之前会问的几件事</h2>
+    </div>
+    <details open>
+      <summary>我的商品图会被上传吗？</summary>
+      <p>不会。抠图、场景合成、海报排版全部在浏览器里完成，关掉页面数据就没了。演示版没有服务器，也没有账号。</p>
+    </details>
+    <details>
+      <summary>生成的图能直接上架吗？</summary>
+      <p>场景图适合做主图之外的氛围图、详情页配图；白底主图建议还是用实拍原图，平台对主图的规范和审核更严。文案可以用，但发之前自己读一遍。</p>
+    </details>
+    <details>
+      <summary>为什么还要我一条条审核？</summary>
+      <p>发布的责任在商家。工具把“要改哪里”指出来，把“改完没改完”记下来，最后统计直接可用率，目的是让你少返工，不是让你闭眼发。</p>
+    </details>
+    <details>
+      <summary>支持哪些平台？</summary>
+      <p>淘宝/天猫、抖音、小红书三套文案口径。图片规格按通用电商尺寸出，导出后按平台要求裁切即可。</p>
+    </details>
+  </div>
+</section>
+
+<div class="final">
+  <div class="wrap">
+    <div class="eyebrow">READY</div>
+    <h2>拿一个示例商品，先跑一遍</h2>
+    <p>工作台里有保温杯、精华液、帆布包三个示例，点一下就能看到整套素材长什么样。</p>
+    <a class="btn primary" href="./studio.html">打开工作台</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <footer>
+    <span>上新工坊 · 电商上新素材本地生成</span>
+    <span>DEMO / 2026</span>
+  </footer>
+</div>
+</body>
+</html>
